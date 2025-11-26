@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Регистрация</title>
+    <style>
+        /* Стили для формы входа */
+        .login-form table {
+            width: 100%;
+        }
+        .login-form td {
+            padding: 2px;
+            white-space: nowrap;
+        }
+        .login-form label {
+            display: inline-block;
+            width: 50px;
+            text-align: left;
+            margin-right: 5px;
+        }
+        .login-form input[type="text"],
+        .login-form input[type="password"] {
+            width: 120px;
+        }
+        
+        /* Выравнивание формы входа */
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .form-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+        .form-row label {
+            width: 60px;
+            text-align: right;
+            margin-right: 10px;
+        }
+        .login-button-row {
+            display: flex;
+            justify-content: flex-start;
+            width: 100%;
+            margin-top: 5px;
+            padding-left: 70px;
+        }
+        
+        /* Стили для формы регистрации */
+        .registration-form {
+            max-width: 500px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .registration-form input {
+            width: 100%;
+            padding: 8px 12px;
+            margin: 5px 0 15px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .registration-form button {
+            width: 100%;
+            padding: 12px;
+            border: 0;
+            border-radius: 8px;
+            background: #4CAF50;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .registration-form button:hover {
+            background: #45a049;
+        }
+        
+        .registration-form label {
+            display: block;
+            margin: 10px 0 6px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- ШАПКА КАК НА ДРУГИХ СТРАНИЦАХ -->
+    <table border="0" width="900" cellpadding="0" cellspacing="0" align="center" bgcolor="#808080">
+        <tr>
+            <td align="center" width="100"><img src="./emblema.jpg" width="50px" height="50px" alt="emblema" align="right"></td>
+            <td align="center"><h1>Компания Росинка</h1></td>
+            <td width="200">
+                <!-- ФОРМА ВХОДА КАК НА ДРУГИХ СТРАНИЦАХ -->
+                <div class="login-container">
+                    <div class="form-row">
+                        <label for="login">логин</label>
+                        <input type="text" id="login">
+                    </div>
+                    <div class="form-row">
+                        <label for="password">пароль</label>
+                        <input type="password" id="password">
+                    </div>
+                    <div class="login-button-row">
+                        <input type="submit" value="войти">
+                    </div>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    
+    </nav>
+
+    <br>
+
+    <table border="0" width="900" cellpadding="5" cellspacing="0" align="center">
+        <tr>
+            <td width="150" cellpadding="5" valign="top" align="center" bgcolor="#ffffff">
+                <ul class="left-menu">
+                    <li><a href="./index.html">Главная</a></li>
+                    <li><a href="./catalog.html">Каталог</a></li>
+                    <li><a href="./contacts.html">Контакты</a></li>
+                    <li><a href="./about.html">О нас</a></li>
+                    <li><a href="./feedback.html">Отзывы</a></li>
+                    <li><a href="./registration.html">Регистрация</a></li>
+                </ul>
+
+                <!-- Поиск в сайдбаре -->
+                <div style="margin-top: 20px; padding: 15px; background: #f8f8f8; border-radius: 5px;">
+                    <h4 class="product-header">Поиск товаров</h4>
+                    <form name="sidebarSearch" method="post" action="search.php">
+                        <input type="search" name="search_q" placeholder="Введите букву" 
+                               style="width: 100%; padding: 5px; margin: 5px 0; border: 1px solid #ddd; border-radius: 3px;">
+                        <input type="submit" value="Найти" 
+                               style="width: 100%; padding: 5px; background: #007bff; color: white; border: none; border-radius: 3px; cursor: pointer;">
+                    </form>
+                </div>
+            </td>
+            <td>
+                <!-- ФОРМА РЕГИСТРАЦИИ -->
+                <form action="#" method="post" autocomplete="on" class="registration-form">
+                    <h2 id="registration" style="margin:0 0 12px;text-align:center;">Регистрация</h2>
+
+                    <label>Имя</label>
+                    <input type="text" name="first_name" required minlength="2" placeholder="Иван">
+
+                    <label>Фамилия</label>
+                    <input type="text" name="last_name" required minlength="2" placeholder="Иванович">
+
+                    <label>Email</label>
+                    <input type="email" name="email" required placeholder="you@you.com">
+
+                    <label>Телефон (необязательно)</label>
+                    <input type="tel" name="phone" placeholder="+7 777 123-45-67"
+                           pattern="^\+?\d[\d\s\-\(\)]{7,}$">
+
+                    <label>Пароль</label>
+                    <input type="password" name="password" required minlength="6" placeholder="6 символов">
+
+                    <label>Повторите пароль</label>
+                    <input type="password" name="password_confirm" required>
+
+                    <button type="submit">Создать аккаунт</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+
+    <br>
+
+    <table width="900" bgcolor="#d3d3d3" align="center">
+        <tr>
+            <td align="center">© Все права защищены</td>
+        </tr>
+    </table>
+</body>
+</html>

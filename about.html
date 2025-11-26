@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./styles.css">
+    <title>О нас - Компания Росинка</title>
+    <style>
+        /* Стили для формы входа */
+        .login-form table {
+            width: 100%;
+        }
+        .login-form td {
+            padding: 2px;
+            white-space: nowrap;
+        }
+        .login-form label {
+            display: inline-block;
+            width: 50px;
+            text-align: left;
+            margin-right: 5px;
+        }
+        .login-form input[type="text"],
+        .login-form input[type="password"] {
+            width: 120px;
+        }
+        
+        /* Стиль для изображения слева */
+        .left-image {
+            float: left;
+            margin-right: 15px;
+            margin-bottom: 10px;
+        }
+        
+        /* Выравнивание формы входа */
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .form-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+        .form-row label {
+            width: 60px;
+            text-align: right;
+            margin-right: 10px;
+        }
+        .login-button-row {
+            display: flex;
+            justify-content: flex-start;
+            width: 100%;
+            margin-top: 5px;
+            padding-left: 70px; /* Сдвигаем кнопку к левой границе полей ввода */
+        }
+        
+        /* Стиль для списка с закрашенными точками */
+        .filled-dots {
+            list-style-type: disc;
+        }
+        
+        /* Убираем маркеры у левого меню */
+        .left-menu {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        /* Стиль для блока "О нас" */
+        .about-content {
+            line-height: 1.6;
+        }
+        
+        .mission-block {
+            background-color: #f0f0f0;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+<table border="0" width="900" cellpadding="0" cellspacing="0" align="center" bgcolor="#808080">
+    <tr>
+    <td align="center" width="100"><img src="./emblema.jpg" width="50px" height="50px" alt="emblema" align="right"></td>
+    <td align="center"><h1>Компания Росинка</h1></td>
+    <td width="200">
+        <div class="login-container">
+            <div class="form-row">
+                <label for="login">логин</label>
+                <input type="text" id="login">
+            </div>
+            <div class="form-row">
+                <label for="password">пароль</label>
+                <input type="password" id="password">
+            </div>
+            <div class="login-button-row">
+                <input type="submit" value="войти">
+            </div>
+        </div>
+    </td>
+    </tr>
+</table> 
+
+<table width="900" cellpadding="5" align="center" cellspacing="0">
+  <tr style="background-color:#c0c0c0;">
+    <td align="center"><a href="./index.html">Главная</a></td>
+    <td align="center"><a href="#history">История</a></td>
+    <td align="center"><a href="#mission">Миссия</a></td>
+    <td align="center"><a href="#values">Ценности</a></td>
+  </tr>
+</table>
+
+<br>
+
+<table border="0" width="900" cellpadding="5" cellspacing="0" align="center">
+    <tr>
+        <td width="150" cellpadding="5" valign="top" align="center" bgcolor="#ffffff">
+            <ul class="left-menu">
+                <li> <a href="./index.html">Главная</a>
+                <li> <a href="./catalog.html">Каталог</a>
+                <li> <a href="./contacts.html">Контакты</a>
+                <li> <a href="./about.html">О нас</a>
+                <li><a href="./feedback.html">Отзывы</a></li>
+                <li><a href="./registration.html">Регистрация</a></li>
+            </ul>
+        <!-- Поиск в сайдбаре -->
+                <div style="margin-top: 20px; padding: 15px; background: #f8f8f8; border-radius: 5px;">
+                    <h4 class="product-header">Поиск товаров</h4>
+                    <form name="sidebarSearch" method="post" action="search.php">
+                        <input type="search" name="search_q" placeholder="Введите букву" 
+                               style="width: 100%; padding: 5px; margin: 5px 0; border: 1px solid #ddd; border-radius: 3px;">
+                        <input type="submit" value="Найти" 
+                               style="width: 100%; padding: 5px; background: #007bff; color: white; border: none; border-radius: 3px; cursor: pointer;">
+                    </form>
+                </div>
+            </td>
+        </td>
+        <td>
+            <div class="about-content">
+                <h1 align="center">О компании "Росинка"</h1>
+                
+                <div class="mission-block">
+                    <h2 align="center">Наша миссия</h2>
+                    <p align="center">Дарить людям свежесть и энергию природы в каждой капле наших напитков</p>
+                </div>
+
+                <h2 id="history">История компании</h2>
+                <img src="./emblema.jpg" width="150px" height="150px" alt="История" align="left" style="margin-right: 20px; margin-bottom: 10px;">
+                <p>
+                    Компания "Росинка" была основана в 1998 году с целью создания качественных и доступных безалкогольных напитков для российских потребителей. 
+                    Начиная с небольшого цеха по производству минеральной воды, мы выросли в одного из ведущих производителей напитков в стране.
+                </p>
+                <p>
+                    За более чем 20 лет работы мы не только сохранили, но и приумножили наши традиции качества, внедряя современные технологии 
+                    и сохраняя верность натуральным ингредиентам.
+                </p>
+
+                <h2 id="mission">Наша миссия и философия</h2>
+                <p>
+                    Мы верим, что настоящий напиток должен быть не только вкусным, но и полезным. Поэтому в основе нашей философии лежат три принципа:
+                </p>
+                <ul class="filled-dots">
+                    <li><strong>Натуральность</strong> - используем только натуральные ингредиенты</li>
+                    <li><strong>Качество</strong> - строгий контроль на всех этапах производства</li>
+                    <li><strong>Доступность</strong> - делаем качественные напитки доступными для каждого</li>
+                </ul>
+
+                <h2 id="values">Наши ценности</h2>
+                <table align="center" border="2" cellpadding="15" cellspacing="5" width="100%">
+                    <tr>
+                        <td align="center"><strong>Качество</strong></td>
+                        <td align="center"><strong>Инновации</strong></td>
+                        <td align="center"><strong>Ответственность</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Строгий контроль качества на всех этапах производства</td>
+                        <td>Постоянное внедрение новых технологий и рецептур</td>
+                        <td>Забота об экологии и социальная ответственность</td>
+                    </tr>
+                </table>
+
+                <h2>Достижения</h2>
+                <ol type="1">
+                    <li>Более 20 лет на рынке напитков</li>
+                    <li>Производственные мощности в 5 регионах России</li>
+                    <li>Ежегодный выпуск более 50 миллионов литров продукции</li>
+                    <li>Международные сертификаты качества</li>
+                    <li>Экологически чистое производство</li>
+                </ol>
+
+                <h2>Почему выбирают нас?</h2>
+                <ul class="filled-dots">
+                    <li>Проверенное временем качество</li>
+                    <li>Натуральный состав без искусственных добавок</li>
+                    <li>Доступные цены при высоком качестве</li>
+                    <li>Широкий ассортимент продукции</li>
+                    <li>Забота о здоровье потребителей</li>
+                </ul>
+            </div>
+        </td>
+    </tr>
+</table>
+
+<br>
+
+<table width="900" bgcolor="#d3d3d3" align="center">
+    <tr>
+        <td align="center">© Все права защищены</td>
+    </tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Контакты</title>
+<style>
+        /* Стили для формы входа */
+        .login-form table {
+            width: 100%;
+        }
+        .login-form td {
+            padding: 2px;
+            white-space: nowrap;
+        }
+        .login-form label {
+            display: inline-block;
+            width: 50px;
+            text-align: left;
+            margin-right: 5px;
+        }
+        .login-form input[type="text"],
+        .login-form input[type="password"] {
+            width: 120px;
+        }
+        
+        /* Стиль для изображения слева */
+        .left-image {
+            float: left;
+            margin-right: 15px;
+            margin-bottom: 10px;
+        }
+        
+        /* Выравнивание формы входа */
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .form-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+        .form-row label {
+            width: 60px;
+            text-align: right;
+            margin-right: 10px;
+        }
+        .login-button-row {
+            display: flex;
+            justify-content: flex-start;
+            width: 100%;
+            margin-top: 5px;
+            padding-left: 70px; /* Сдвигаем кнопку к левой границе полей ввода */
+        }
+    </style>
+</head>
+<body>
+<table border="0" width="900" cellpadding="0" cellspacing="0" align="center" bgcolor="#808080">
+    <tr>
+    <td align="center" width="100"><img src="./emblema.jpg" width="50px" height="50px" alt="emblema" align="right"></td>
+    <td align="center"><h1>Компания Росинка</h1></td>
+    <td width="200">
+        <div class="login-container">
+            <div class="form-row">
+                <label for="login">логин</label>
+                <input type="text" id="login">
+            </div>
+            <div class="form-row">
+                <label for="password">пароль</label>
+                <input type="password" id="password">
+            </div>
+            <div class="login-button-row">
+                <input type="submit" value="войти">
+            </div>
+        </div>
+    </td>
+    </tr>
+</table> 
+
+    <table width="900" cellpadding="5" align="center" cellspacing="0">
+        <tr style="background-color:#c0c0c0; border-color:#c0c0c0;">
+            <td align="center"><a href="#companyphone">Телефон</a></td>
+            <td align="center"><a href="#companyemail">Почта</a></td>
+            <td align="center"><a href="#companyaddress">Адрес</a></td>
+        </tr>
+    </table>
+
+    <br>
+
+   <table border="0" width="900" cellpadding="5" cellspacing="0" align="center">
+	<tr>
+		<td width="150" cellpadding="5" valign="top" align="center" bgcolor="#ffffff">
+			<ul class="left-menu">
+				<li> <a href="./index.html">Главная</a>
+				<li> <a href="./catalog.html">Каталог</a>
+				<li> <a href="./contacts.html">Контакты</a>
+				<li> <a href="./about.html">О нас</a>
+                <li><a href="./feedback.html">Отзывы</a></li>
+                <li><a href="./registration.html">Регистрация</a></li>
+			</ul>
+            <!-- Поиск в сайдбаре -->
+                <div style="margin-top: 20px; padding: 15px; background: #f8f8f8; border-radius: 5px;">
+                    <h4 class="product-header">Поиск товаров</h4>
+                    <form name="sidebarSearch" method="post" action="search.php">
+                        <input type="search" name="search_q" placeholder="Введите букву" 
+                               style="width: 100%; padding: 5px; margin: 5px 0; border: 1px solid #ddd; border-radius: 3px;">
+                        <input type="submit" value="Найти" 
+                               style="width: 100%; padding: 5px; background: #007bff; color: white; border: none; border-radius: 3px; cursor: pointer;">
+                    </form>
+                </div>
+            </td>
+            <td>
+                <form action="/send-message" align="center" method="post">
+
+                    <input type="text" id="name" name="name" placeholder="Ваше имя" required>
+
+                    <br>
+                    <br>
+
+                    <input type="email" id="email" name="email" placeholder="Ваш email" required>
+
+                    <br>
+                    <br>
+
+
+                    <input type="text" id="subject" name="tema" placeholder="Тема сообщения" required>
+
+                    <br>
+                    <br>
+
+
+                    <textarea id="message" name="message" rows="6" placeholder="Текст сообщения" required></textarea>
+
+                    <br>
+                    <br>
+
+                    <button type="submit">Отправить</button>
+                </form>
+
+                <h2 id="address-title">Адрес</h2>
+
+                <h3 id="company-phone">Контактный номер телефона компании:</h3>
+                <p>+7 (888) 888-88-88</p>
+
+                <h3 id="company-address">Адрес:</h3>
+                <p>г. Москва, ул. Пушкина, д. 1</p>
+
+                <div style="max-width:900px;margin:20px auto;">
+                    <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;">
+                        <iframe
+                        src="https://www.google.com/maps/embed?pb=<ТВОЙ_КОД_ОТСЮДА>"
+                        style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
+                        allowfullscreen
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        ></iframe>
+                    </div>
+                </div>
+
+                <h3 id="company-email">Email:</h3>
+                <p>rosinka@rosinka.com</p>
+            </td>
+        </tr>
+    </table>
+
+    <br>
+
+    <table width="900" bgcolor="#d3d3d3" align="center">
+        <tr>
+            <td align="center">© Все права защищены</td>
+        </tr>
+    </table>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="./styles.css">
+    <title>Главная</title>
+    <style>
+        /* Стили для формы входа */
+                .login-form table {
+            width: 100%;
+        }
+        .login-form td {
+            padding: 2px;
+            white-space: nowrap;
+        }
+        .login-form label {
+            display: inline-block;
+            width: 50px;
+            text-align: left;
+            margin-right: 5px;
+        }
+        .login-form input[type="text"],
+        .login-form input[type="password"] {
+            width: 120px;
+        }
+        
+        /* Стиль для изображения слева */
+        .left-image {
+            float: left;
+            margin-right: 15px;
+            margin-bottom: 10px;
+        }
+        
+        /* Выравнивание формы входа */
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .form-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+        .form-row label {
+            width: 60px;
+            text-align: right;
+            margin-right: 10px;
+        }
+        .login-button-row {
+            display: flex;
+            justify-content: flex-start;
+            width: 100%;
+            margin-top: 5px;
+            padding-left: 70px;
+        }
+        
+        /* Стиль для списка с закрашенными точками */
+        .filled-dots {
+            list-style-type: disc;
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+        
+        /* Убираем маркеры у левого меню */
+        .left-menu {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        /* Стили для нумерованных списков */
+        ol {
+            padding-left: 25px;
+            margin: 10px 0;
+        }
+
+        ol ul {
+            padding-left: 20px;
+            margin: 5px 0;
+        }
+
+        /* Стили для сайдбара */
+        .sidebar-content {
+            width: 100%;
+            padding: 0 10px;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+<table border="0" width="900" cellpadding="0" cellspacing="0" align="center" bgcolor="#808080">
+    <tr>
+    <td align="center" width="100"><img src="./emblema.jpg" width="50px" height="50px" alt="emblema" align="right"></td>
+    <td align="center"><h1>Компания Росинка</h1></td>
+    <td width="200">
+        <div class="login-container">
+            <div class="form-row">
+                <label for="login">логин</label>
+                <input type="text" id="login">
+            </div>
+            <div class="form-row">
+                <label for="password">пароль</label>
+                <input type="password" id="password">
+            </div>
+            <div class="login-button-row">
+                <input type="submit" value="войти">
+            </div>
+        </div>
+    </td>
+    </tr>
+</table> 
+
+<table width="900" cellpadding="5" align="center" cellspacing="0">
+  <tr style="background-color:#c0c0c0;">
+    <td align="center"><a href="#about">Главная</a></td>
+    <td align="center"><a href="#history">Основная информация</a></td>
+    <td align="center"><a href="#team">Сотрудники</a></td>
+  </tr>
+</table>
+
+<br>
+
+<table border="0" width="900" cellpadding="5" cellspacing="0" align="center">
+	<tr>
+		<td width="150" cellpadding="5" valign="top" align="center" bgcolor="#ffffff">
+			<ul class="left-menu">
+				<li> <a href="./index.html">Главная</a>
+				<li> <a href="./catalog.html">Каталог</a>
+				<li> <a href="./contacts.html">Контакты</a>
+				<li> <a href="./about.html">О нас</a>
+                <li><a href="./feedback.html">Отзывы</a></li>
+                <li><a href="./registration.html">Регистрация</a></li>
+			</ul>
+            <!-- Поиск в сайдбаре -->
+                <div style="margin-top: 20px; padding: 15px; background: #f8f8f8; border-radius: 5px;">
+                    <h4 class="product-header">Поиск товаров</h4>
+                    <form name="sidebarSearch" method="post" action="search.php">
+                        <input type="search" name="search_q" placeholder="Введите букву" 
+                               style="width: 100%; padding: 5px; margin: 5px 0; border: 1px solid #ddd; border-radius: 3px;">
+                        <input type="submit" value="Найти" 
+                               style="width: 100%; padding: 5px; background: #007bff; color: white; border: none; border-radius: 3px; cursor: pointer;">
+                    </form>
+                </div>
+            </td>
+		</td>
+		<td>
+			<h1 align="center">Добро пожаловать на сайт лучших напитков.</h1>
+			<p>Вас приветствует компания Росинка.</p>
+			
+			<h1 id="history" align="center">
+				Основная информация:
+			</h1>
+			<img src="./emblema.jpg" width="100px" height="100px" alt="coffee" align="left">
+			<p>
+				Наша компания производит самые вкусные безалкагольные напитки в России.Наши напитки — это и есть та самая капля. Освежающая, как прохладный ветерок, и натуральная, как самый восход. Мы создаём «Росинку», чтобы вы могли в любой момент сделать глоток свежести, почувствовать прилив сил и чистую энергию природы.Что мы производим:
+			</p>
+			
+			<!-- Новая таблица -->
+			<table align="center" border="3" cellpadding="20" cellspacing="8" width="100%">
+				<!-- Первая строка - один большой столбец -->
+				<tr>
+					<td colspan="4" align="center">Наша продукция</td>
+				</tr>
+				<!-- Вторая строка - делится на два столбца -->
+				<tr>
+					<td colspan="2" align="center">Безалкогольные напитки</td>
+					<td colspan="2" align="center">Натуральные соки</td>
+				</tr>
+				<!-- Третья строка - каждый столбец делится еще на два -->
+				<tr>
+					<td align="center">Газированные</td>
+					<td align="center">Негазированные</td>
+					<td align="center">Фруктовые</td>
+					<td align="center">Овощные</td>
+				</tr>
+				<!-- Четвертая строка - каждый столбец делится еще на два -->
+				<tr>
+					<td align="center">Кола</td>
+					<td align="center">Вода</td>
+					<td align="center">Апельсиновый</td>
+					<td align="center">Томатный</td>
+				</tr>
+			</table>
+
+			<h1 id="team" align="center">Сотрудники:</h1><BR>
+			<ol type="A">
+				<li> Михаил Михайлов
+				<li> Павел Павлов
+				<li> Григорий Григорьев
+			</ol>
+			Сотрудники в Москве
+			<ol type="1">
+				<li> Олег Олегов
+				<li> Игорь Игорев
+					<ul>
+						<li>Владимир Владимиров
+						<li>Илья Ильич
+					</ul>
+				<li> Алексей Ильич
+			</ol>
+			
+			<!-- Перемещенный список с закрашенными точками после сотрудников -->
+			<ul class="filled-dots">
+				<li>Основана в 1998 году</li>
+				<li>Более 20 лет на рынке</li>
+				<li>Сертифицированная продукция</li>
+				<li>Экологичное производство</li>
+			</ul>
+		</td>
+	</tr>
+</table>
+
+<br>
+
+<table width="900" bgcolor="#d3d3d3" align="center">
+	<tr>
+		<td align="center">© Все права защищены</td>
+	</tr>
+</table>
+</body>
+</html>

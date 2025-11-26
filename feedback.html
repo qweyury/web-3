@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Отзывы - Компания Росинка</title>
+    <style>
+        /* Стили для формы входа */
+        .login-form table {
+            width: 100%;
+        }
+        .login-form td {
+            padding: 2px;
+            white-space: nowrap;
+        }
+        .login-form label {
+            display: inline-block;
+            width: 50px;
+            text-align: left;
+            margin-right: 5px;
+        }
+        .login-form input[type="text"],
+        .login-form input[type="password"] {
+            width: 120px;
+        }
+        
+        /* Выравнивание формы входа */
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .form-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+        .form-row label {
+            width: 60px;
+            text-align: right;
+            margin-right: 10px;
+        }
+        .login-button-row {
+            display: flex;
+            justify-content: flex-start;
+            width: 100%;
+            margin-top: 5px;
+            padding-left: 70px;
+        }
+        
+        /* Стили для формы отзывов */
+        .feedback-form input[type="text"],
+        .feedback-form input[type="email"],
+        .feedback-form textarea,
+        .feedback-form select {
+            width: 300px;
+            padding: 5px 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            color: #333;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .feedback-form textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        .feedback-form button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .radio-group, .checkbox-group {
+            margin: 10px 0;
+        }
+        
+        .radio-group label, .checkbox-group label {
+            display: inline-flex;
+            align-items: center;
+            margin-right: 20px;
+            font-weight: normal;
+        }
+    </style>
+</head>
+<body>
+    <!-- ШАПКА КАК НА ДРУГИХ СТРАНИЦАХ -->
+    <table border="0" width="900" cellpadding="0" cellspacing="0" align="center" bgcolor="#808080">
+        <tr>
+            <td align="center" width="100"><img src="./emblema.jpg" width="50px" height="50px" alt="emblema" align="right"></td>
+            <td align="center"><h1>Компания Росинка</h1></td>
+            <td width="200">
+                <div class="login-container">
+                    <div class="form-row">
+                        <label for="login">логин</label>
+                        <input type="text" id="login">
+                    </div>
+                    <div class="form-row">
+                        <label for="password">пароль</label>
+                        <input type="password" id="password">
+                    </div>
+                    <div class="login-button-row">
+                        <input type="submit" value="войти">
+                    </div>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <!-- ВЕРХНЕЕ МЕНЮ КАК НА ДРУГИХ СТРАНИЦАХ -->
+    <table width="900" cellpadding="5" align="center" cellspacing="0">
+        <tr style="background-color:#c0c0c0;">
+            <td align="center"><a href="#form">Форма отзыва</a></td>
+            <td align="center"><a href="#search">Поиск товаров</a></td>
+        </tr>
+    </table>
+
+    <br>
+
+    <!-- ОСНОВНОЕ СОДЕРЖИМОЕ В ТАБЛИЧНОЙ ВЕРСТКЕ -->
+    <table border="0" width="900" cellpadding="5" cellspacing="0" align="center">
+        <tr>
+            <!-- ЛЕВОЕ МЕНЮ КАК НА ДРУГИХ СТРАНИЦАХ -->
+            <td width="150" cellpadding="5" valign="top" align="center" bgcolor="#ffffff">
+                <ul class="left-menu">
+                    <li><a href="./index.html">Главная</a></li>
+                    <li><a href="./catalog.html">Каталог</a></li>
+                    <li><a href="./contacts.html">Контакты</a></li>
+                    <li><a href="./about.html">О нас</a></li>
+                    <li><a href="./feedback.html">Отзывы</a></li>
+                    <li><a href="./registration.html">Регистрация</a></li>
+                </ul>
+
+                <!-- Поиск в сайдбаре -->
+                <div style="margin-top: 20px; padding: 15px; background: #f8f8f8; border-radius: 5px;">
+                    <h4 class="product-header">Поиск товаров</h4>
+                    <form name="sidebarSearch" method="post" action="search.php">
+                        <input type="search" name="search_q" placeholder="Введите букву" 
+                               style="width: 100%; padding: 5px; margin: 5px 0; border: 1px solid #ddd; border-radius: 3px;">
+                        <input type="submit" value="Найти" 
+                               style="width: 100%; padding: 5px; background: #007bff; color: white; border: none; border-radius: 3px; cursor: pointer;">
+                    </form>
+                </div>
+            </td>
+
+            <!-- ОСНОВНОЙ КОНТЕНТ -->
+            <td>
+                <h1 align="center" class="product-header">Форма для отзывов</h1>
+                <p class="short-description" align="center">Поделитесь вашим мнением о нашей продукции</p>
+
+                <!-- ФОРМА ОТЗЫВОВ -->
+                <div id="form" style="background: white; padding: 20px; border-radius: 5px;">
+                    <form action="process_feedback.php" method="post" class="feedback-form">
+                        
+                        <h3 class="product-header">Основная информация</h3>
+                        <table width="100%" cellpadding="10">
+                            <tr>
+                                <td width="150"><label for="name">Ваше имя:</label></td>
+                                <td><input type="text" id="name" name="name" required placeholder="Введите ваше имя"></td>
+                            </tr>
+                            <tr>
+                                <td><label for="email">Email:</label></td>
+                                <td><input type="email" id="email" name="email" required placeholder="your@email.com"></td>
+                            </tr>
+                        </table>
+
+                        <h3 class="product-header">Оценка продукции</h3>
+                        <table width="100%" cellpadding="10">
+                            <tr>
+                                <td width="150"><label>Общая оценка:</label></td>
+                                <td>
+                                    <div class="radio-group">
+                                        <label><input type="radio" name="rating" value="excellent" required> Отлично</label>
+                                        <label><input type="radio" name="rating" value="good"> Хорошо</label>
+                                        <label><input type="radio" name="rating" value="satisfactory"> Удовлетворительно</label>
+                                        <label><input type="radio" name="rating" value="poor"> Плохо</label>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <h3 class="product-header">Информация о товаре</h3>
+                        <table width="100%" cellpadding="10">
+                            <tr>
+                                <td width="150"><label for="product">Выберите товар:</label></td>
+                                <td>
+                                    <select id="product" name="product" required style="width: 300px;">
+                                        <option value="">-- Выберите товар --</option>
+                                        <option value="water">Вода "Росинка"</option>
+                                        <option value="juice_orange">Апельсиновый сок</option>
+                                        <option value="juice_apple">Яблочный сок</option>
+                                        <option value="lemonade">Лимонад</option>
+                                    </select>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <h3 class="product-header">Ваш отзыв</h3>
+                        <table width="100%" cellpadding="10">
+                            <tr>
+                                <td width="150" valign="top"><label for="message">Отзыв:</label></td>
+                                <td><textarea id="message" name="message" required placeholder="Поделитесь вашими впечатлениями..."></textarea></td>
+                            </tr>
+                            <tr>
+                                <td width="150" valign="top"><label for="suggestions">Предложения:</label></td>
+                                <td><textarea id="suggestions" name="suggestions" placeholder="Что мы могли бы улучшить?"></textarea></td>
+                            </tr>
+                        </table>
+
+                        <h3 class="product-header">Дополнительно</h3>
+                        <table width="100%" cellpadding="10">
+                            <tr>
+                                <td width="150"><label>Тип отзыва:</label></td>
+                                <td>
+                                    <div class="radio-group">
+                                        <label><input type="radio" name="visibility" value="public" checked> Публичный</label>
+                                        <label><input type="radio" name="visibility" value="private"> Приватный</label>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="150"><label>Дополнительно:</label></td>
+                                <td>
+                                    <div class="checkbox-group">
+                                        <label><input type="checkbox" name="subscribe" value="yes"> Подписаться на новости</label><br>
+                                        <label><input type="checkbox" name="contact_me" value="yes"> Связаться со мной</label>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <div align="center" style="margin-top: 20px;">
+                            <button type="submit">Отправить отзыв</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- ПОИСКОВАЯ ФОРМА -->
+                <div id="search" style="text-align: center; margin: 30px 0; padding: 20px; background: white; border-radius: 5px;">
+                    <h3 class="product-header">Поиск товаров</h3>
+                    <form name="searchForm" method="post" action="search.php">
+                        <input type="search" name="search_q" placeholder="Введите первую букву названия товара"/>
+                        <input type="submit" value="Поиск"/>
+                    </form>
+                </div>
+
+                <!-- ИНФОРМАЦИЯ -->
+                <div style="background: #f8f8f8; padding: 20px; border-radius: 5px; margin-top: 20px;">
+                    <h3 class="product-header">Почему важен ваш отзыв?</h3>
+                    <p class="detailed-description">Мы ценим каждое мнение наших клиентов. Ваши отзывы помогают нам улучшать качество продукции!</p>
+                    <ul class="characteristics-list">
+                        <li>Улучшать качество нашей продукции</li>
+                        <li>Разрабатывать новые вкусы</li>
+                        <li>Повышать уровень обслуживания</li>
+                    </ul>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <br>
+
+    <!-- ПОДВАЛ КАК НА ДРУГИХ СТРАНИЦАХ -->
+    <table width="900" bgcolor="#d3d3d3" align="center">
+        <tr>
+            <td align="center">© Все права защищены</td>
+        </tr>
+    </table>
+</body>
+</html>
